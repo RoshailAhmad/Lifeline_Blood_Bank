@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Blood unit IDs: BU/00001, BU/00002, ... -->
+        <record id="seq_lifeline_blood_unit" model="ir.sequence">
+            <field name="name">LifeLine Blood Unit</field>
+            <field name="code">lifeline.blood.unit</field>
+            <field name="prefix">BU/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Hospital request IDs: REQ/00001, ... (used from Phase 3) -->
+        <record id="seq_lifeline_blood_request" model="ir.sequence">
+            <field name="name">LifeLine Blood Request</field>
+            <field name="code">lifeline.blood.request</field>
+            <field name="prefix">REQ/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Thalassemia patient IDs: THAL/0001, ... -->
+        <record id="seq_lifeline_patient" model="ir.sequence">
+            <field name="name">LifeLine Thalassemia Patient</field>
+            <field name="code">lifeline.patient</field>
+            <field name="prefix">THAL/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

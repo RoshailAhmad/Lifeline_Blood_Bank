@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view -->
+    <record id="lifeline_donor_view_list" model="ir.ui.view">
+        <field name="name">lifeline.donor.list</field>
+        <field name="model">lifeline.donor</field>
+        <field name="arch" type="xml">
+            <list string="Donors">
+                <field name="name"/>
+                <field name="blood_group_id"/>
+                <field name="phone"/>
+                <field name="city" optional="show"/>
+                <field name="donation_count"/>
+                <field name="last_donation_date"/>
+                <field name="eligible_from_date" optional="show"/>
+                <field name="eligibility_state" widget="badge"
+                       decoration-success="eligibility_state == 'eligible'"
+                       decoration-danger="eligibility_state == 'not_eligible'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="lifeline_donor_view_form" model="ir.ui.view">
+        <field name="name">lifeline.donor.form</field>
+        <field name="model">lifeline.donor</field>
+        <field name="arch" type="xml">
+            <form string="Donor">
+                <header>
+                    <button name="action_record_donation" type="object"
+                            string="Record Donation" class="oe_highlight"
+                            invisible="not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_units" type="object"
+                                class="oe_stat_button" icon="fa-tint">
+                            <field name="unit_count" widget="statinfo" string="Blood Units"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <widget name="web_ribbon" title="Eligible" bg_color="text-bg-success"
+                            invisible="not active or not id or eligibility_state != 'eligible'"/>
+                    <widget name="web_ribbon" title="Not Eligible" bg_color="text-bg-warning"
+                            invisible="not active or eligibility_state != 'not_eligible'"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Donor full name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Donor Details">
+                            <field name="blood_group_id" options="{'no_create': True}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="city"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Eligibility">
+                            <field name="donation_count"/>
+                            <field name="last_donation_date"/>
+                            <field name="eligible_from_date"/>
+                            <field name="eligibility_state" widget="badge"
+                                   decoration-success="eligibility_state == 'eligible'"
+                                   decoration-danger="eligibility_state == 'not_eligible'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Donation History" name="donation_history">
+                            <field name="unit_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="collection_date"/>
+                                    <field name="component_type_id"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-warning="state == 'quarantine'"
+                                           decoration-success="state == 'safe'"
+                                           decoration-info="state in ('reserved', 'issued')"
+                                           decoration-danger="state in ('expired', 'discarded')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Any additional information about the donor..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="lifeline_donor_view_search" model="ir.ui.view">
+        <field name="name">lifeline.donor.search</field>
+        <field name="model">lifeline.donor</field>
+        <field name="arch" type="xml">
+            <search string="Donors">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="blood_group_id"/>
+                <field name="city"/>
+                <filter string="Eligible to Donate" name="eligible"
+                        domain="[('is_eligible', '=', True)]"/>
+                <filter string="Not Eligible" name="not_eligible"
+                        domain="[('is_eligible', '=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Blood Group" name="group_by_blood_group"
+                            context="{'group_by': 'blood_group_id'}"/>
+                    <filter string="City" name="group_by_city"
+                            context="{'group_by': 'city'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window action -->
+    <record id="lifeline_donor_action" model="ir.actions.act_window">
+        <field name="name">Donors</field>
+        <field name="res_model">lifeline.donor</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first blood donor
+            </p>
+            <p>
+                Track each donor's blood group, donation history and
+                when they are next eligible to donate.
+            </p>
+        </field>
+    </record>
+</odoo>

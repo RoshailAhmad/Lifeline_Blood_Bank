@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root app menu with the LifeLine icon -->
+    <menuitem id="lifeline_menu_root"
+              name="LifeLine"
+              web_icon="lifeline_blood_bank,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Dashboard opens first when the app is clicked -->
+    <menuitem id="lifeline_menu_dashboard"
+              name="Dashboard"
+              parent="lifeline_menu_root"
+              action="lifeline_dashboard_action"
+              sequence="1"/>
+
+    <menuitem id="lifeline_menu_impact"
+              name="Impact"
+              parent="lifeline_menu_root"
+              action="lifeline_impact_action"
+              sequence="2"/>
+
+    <menuitem id="lifeline_menu_patient"
+              name="Thalassemia Care"
+              parent="lifeline_menu_root"
+              action="lifeline_patient_action"
+              sequence="5"/>
+
+    <!-- Main operations -->
+    <menuitem id="lifeline_menu_request"
+              name="Requests"
+              parent="lifeline_menu_root"
+              action="lifeline_blood_request_action"
+              sequence="10"/>
+
+    <menuitem id="lifeline_menu_blood_unit"
+              name="Blood Units"
+              parent="lifeline_menu_root"
+              action="lifeline_blood_unit_action"
+              sequence="20"/>
+
+    <menuitem id="lifeline_menu_donor"
+              name="Donors"
+              parent="lifeline_menu_root"
+              action="lifeline_donor_action"
+              sequence="30"/>
+
+    <menuitem id="lifeline_menu_hospital"
+              name="Hospitals"
+              parent="lifeline_menu_root"
+              action="lifeline_hospital_action"
+              sequence="40"/>
+
+    <!-- Reporting -->
+    <menuitem id="lifeline_menu_reporting"
+              name="Reporting"
+              parent="lifeline_menu_root"
+              sequence="90"/>
+
+    <menuitem id="lifeline_menu_report_requests"
+              name="Request Analysis"
+              parent="lifeline_menu_reporting"
+              action="lifeline_request_analysis_action"
+              sequence="10"/>
+
+    <menuitem id="lifeline_menu_report_stock"
+              name="Stock Analysis"
+              parent="lifeline_menu_reporting"
+              action="lifeline_stock_analysis_action"
+              sequence="20"/>
+
+    <menuitem id="lifeline_menu_report_wastage"
+              name="Wastage Analysis"
+              parent="lifeline_menu_reporting"
+              action="lifeline_wastage_analysis_action"
+              sequence="30"/>
+
+    <!-- Configuration section -->
+    <menuitem id="lifeline_menu_config"
+              name="Configuration"
+              parent="lifeline_menu_root"
+              sequence="100"/>
+
+    <menuitem id="lifeline_menu_blood_group"
+              name="Blood Groups"
+              parent="lifeline_menu_config"
+              action="lifeline_blood_group_action"
+              sequence="10"/>
+
+    <menuitem id="lifeline_menu_component_type"
+              name="Component Types"
+              parent="lifeline_menu_config"
+              action="lifeline_component_type_action"
+              sequence="20"/>
+</odoo>

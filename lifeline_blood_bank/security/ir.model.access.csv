@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lifeline_blood_group_user,lifeline.blood.group.user,model_lifeline_blood_group,base.group_user,1,1,1,1
+access_lifeline_component_type_user,lifeline.component.type.user,model_lifeline_component_type,base.group_user,1,1,1,1
+access_lifeline_donor_user,lifeline.donor.user,model_lifeline_donor,base.group_user,1,1,1,1
+access_lifeline_blood_unit_user,lifeline.blood.unit.user,model_lifeline_blood_unit,base.group_user,1,1,1,1
+access_lifeline_blood_request_user,lifeline.blood.request.user,model_lifeline_blood_request,base.group_user,1,1,1,1
+access_lifeline_patient_user,lifeline.patient.user,model_lifeline_patient,base.group_user,1,1,1,1
+access_lifeline_impact_user,lifeline.impact.user,model_lifeline_impact,base.group_user,1,1,0,0

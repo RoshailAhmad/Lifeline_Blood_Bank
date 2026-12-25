@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Default values only. Shelf life and donor interval depend on the
+        blood bank's SOP and bag/preservative type, so they are editable
+        in LifeLine > Configuration > Component Types.
+    -->
+    <data noupdate="1">
+        <record id="component_red_cells" model="lifeline.component.type">
+            <field name="name">Red Cell Concentrate</field>
+            <field name="code">RCC</field>
+            <field name="sequence">1</field>
+            <field name="shelf_life_days">35</field>
+            <field name="donor_interval_days">90</field>
+            <field name="storage_note">Refrigerated, 2 to 6 °C</field>
+        </record>
+
+        <record id="component_platelets" model="lifeline.component.type">
+            <field name="name">Platelets</field>
+            <field name="code">PLT</field>
+            <field name="sequence">2</field>
+            <field name="shelf_life_days">5</field>
+            <field name="donor_interval_days">90</field>
+            <field name="storage_note">Room temperature with agitation, 20 to 24 °C</field>
+        </record>
+
+        <record id="component_plasma" model="lifeline.component.type">
+            <field name="name">Fresh Frozen Plasma</field>
+            <field name="code">FFP</field>
+            <field name="sequence">3</field>
+            <field name="shelf_life_days">365</field>
+            <field name="donor_interval_days">90</field>
+            <field name="storage_note">Frozen</field>
+        </record>
+    </data>
+
+    <!--
+        Scientific rule, not a policy setting: plasma compatibility is the
+        reverse of red cells. Applied on every install and upgrade.
+    -->
+    <function model="lifeline.component.type" name="write">
+        <value eval="[ref('component_plasma')]"/>
+        <value eval="{'compatibility_rule': 'plasma'}"/>
+    </function>
+</odoo>

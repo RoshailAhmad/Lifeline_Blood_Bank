@@ -1,0 +1,1867 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        LifeLine pitch demo data. All dates are relative to the install day.
+        Story: B- is CRITICAL and O- LOW; A+ has a unit expiring in 2 days that the
+        transfusion scheduler rescues for Ayaan (due in 2 days); Hira (B+) is due
+        today with an open request; Zoya (B-) is at stock risk; 30 days of issue
+        history powers days-of-supply and the Impact KPIs.
+        NOTE: all figures produced by this data are DEMO data, not real results.
+    -->
+    <data noupdate="1">
+        <record id="blood_group_a_pos" model="lifeline.blood.group">
+            <field name="min_stock">5</field>
+        </record>
+        <record id="blood_group_o_pos" model="lifeline.blood.group">
+            <field name="min_stock">5</field>
+        </record>
+        <record id="blood_group_b_pos" model="lifeline.blood.group">
+            <field name="min_stock">3</field>
+        </record>
+        <record id="blood_group_o_neg" model="lifeline.blood.group">
+            <field name="min_stock">3</field>
+        </record>
+        <record id="blood_group_a_neg" model="lifeline.blood.group">
+            <field name="min_stock">1</field>
+        </record>
+        <record id="blood_group_b_neg" model="lifeline.blood.group">
+            <field name="min_stock">2</field>
+        </record>
+        <record id="blood_group_ab_pos" model="lifeline.blood.group">
+            <field name="min_stock">1</field>
+        </record>
+        <record id="blood_group_ab_neg" model="lifeline.blood.group">
+            <field name="min_stock">1</field>
+        </record>
+
+        <!-- Hospitals -->
+        <record id="hospital_city_general" model="res.partner">
+            <field name="name">City General Hospital</field>
+            <field name="is_company" eval="True"/>
+            <field name="is_hospital" eval="True"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">051-0000001</field>
+        </record>
+        <record id="hospital_margalla_children" model="res.partner">
+            <field name="name">Margalla Children&apos;s Hospital</field>
+            <field name="is_company" eval="True"/>
+            <field name="is_hospital" eval="True"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">051-0000002</field>
+        </record>
+        <record id="hospital_twin_cities_thal" model="res.partner">
+            <field name="name">Twin Cities Thalassemia Centre</field>
+            <field name="is_company" eval="True"/>
+            <field name="is_hospital" eval="True"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">051-0000003</field>
+        </record>
+
+        <!-- Thalassemia patients -->
+        <record id="demo_patient_hira" model="lifeline.patient">
+            <field name="name">Hira Bibi</field>
+            <field name="date_of_birth" eval="(DateTime.today() - relativedelta(years=9, months=4)).strftime('%Y-%m-%d')"/>
+            <field name="guardian_name">Muhammad Aslam</field>
+            <field name="guardian_phone">0333-0020876</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="units_per_transfusion">2</field>
+            <field name="transfusion_interval_days">21</field>
+            <field name="reserve_days_before">3</field>
+            <field name="last_transfusion_date" eval="(DateTime.today() - timedelta(days=21)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_patient_ayaan" model="lifeline.patient">
+            <field name="name">Ayaan Ali</field>
+            <field name="date_of_birth" eval="(DateTime.today() - relativedelta(years=7, months=2)).strftime('%Y-%m-%d')"/>
+            <field name="guardian_name">Ali Hassan</field>
+            <field name="guardian_phone">0333-0033097</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="units_per_transfusion">1</field>
+            <field name="transfusion_interval_days">21</field>
+            <field name="reserve_days_before">3</field>
+            <field name="last_transfusion_date" eval="(DateTime.today() - timedelta(days=19)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_patient_eman" model="lifeline.patient">
+            <field name="name">Eman Fatima</field>
+            <field name="date_of_birth" eval="(DateTime.today() - relativedelta(years=5, months=8)).strftime('%Y-%m-%d')"/>
+            <field name="guardian_name">Fatima Bibi</field>
+            <field name="guardian_phone">0333-0029830</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="units_per_transfusion">1</field>
+            <field name="transfusion_interval_days">21</field>
+            <field name="reserve_days_before">3</field>
+            <field name="last_transfusion_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_patient_rayyan" model="lifeline.patient">
+            <field name="name">Rayyan Ahmed</field>
+            <field name="date_of_birth" eval="(DateTime.today() - relativedelta(years=11, months=1)).strftime('%Y-%m-%d')"/>
+            <field name="guardian_name">Ahmed Raza</field>
+            <field name="guardian_phone">0333-0040403</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="units_per_transfusion">2</field>
+            <field name="transfusion_interval_days">21</field>
+            <field name="reserve_days_before">3</field>
+            <field name="last_transfusion_date" eval="(DateTime.today() - timedelta(days=12)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_patient_zoya" model="lifeline.patient">
+            <field name="name">Zoya Imran</field>
+            <field name="date_of_birth" eval="(DateTime.today() - relativedelta(years=12, months=6)).strftime('%Y-%m-%d')"/>
+            <field name="guardian_name">Imran Khalid</field>
+            <field name="guardian_phone">0333-0096313</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="units_per_transfusion">2</field>
+            <field name="transfusion_interval_days">21</field>
+            <field name="reserve_days_before">3</field>
+            <field name="last_transfusion_date" eval="(DateTime.today() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_patient_zayan" model="lifeline.patient">
+            <field name="name">Muhammad Zayan</field>
+            <field name="date_of_birth" eval="(DateTime.today() - relativedelta(years=4, months=3)).strftime('%Y-%m-%d')"/>
+            <field name="guardian_name">Saima Bibi</field>
+            <field name="guardian_phone">0333-0040583</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="units_per_transfusion">1</field>
+            <field name="transfusion_interval_days">21</field>
+            <field name="reserve_days_before">3</field>
+            <field name="last_transfusion_date" eval="(DateTime.today() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- A request from months ago -->
+        <record id="req_issued" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-10231</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">urgent</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=119, hours=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=119)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=119, hours=0.0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+
+        <!-- Current donors and stock -->
+        <record id="demo_donor_ahmed" model="lifeline.donor">
+            <field name="name">Ahmed Khan</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0011581</field>
+        </record>
+        <record id="demo_unit_ahmed_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_ahmed"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=2, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_fatima" model="lifeline.donor">
+            <field name="name">Fatima Noor</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0073565</field>
+        </record>
+        <record id="demo_unit_fatima_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_fatima"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=9, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_usman" model="lifeline.donor">
+            <field name="name">Usman Tariq</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0087217</field>
+        </record>
+        <record id="demo_unit_usman_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_usman"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=19, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_ayesha" model="lifeline.donor">
+            <field name="name">Ayesha Malik</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0033900</field>
+        </record>
+        <record id="demo_unit_ayesha_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_ayesha"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=33)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=32, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_bilal" model="lifeline.donor">
+            <field name="name">Bilal Ahmed</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0044438</field>
+        </record>
+        <record id="demo_unit_bilal_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_bilal"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=1, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_unit_bilal_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_bilal"/>
+            <field name="component_type_id" ref="component_plasma"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=1, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_hina" model="lifeline.donor">
+            <field name="name">Hina Javed</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0046953</field>
+        </record>
+        <record id="demo_unit_hina_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_hina"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=0)).strftime('%Y-%m-%d')"/>
+            <field name="state">quarantine</field>
+        </record>
+        <record id="demo_donor_shahid" model="lifeline.donor">
+            <field name="name">Shahid Latif</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0010536</field>
+        </record>
+        <record id="demo_unit_shahid_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_shahid"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=19, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="discard_reason">damaged</field>
+            <field name="state">discarded</field>
+        </record>
+        <record id="demo_donor_imran" model="lifeline.donor">
+            <field name="name">Imran Shah</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0029094</field>
+        </record>
+        <record id="demo_unit_imran_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_imran"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=4, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_sana" model="lifeline.donor">
+            <field name="name">Sana Iqbal</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0064912</field>
+        </record>
+        <record id="demo_unit_sana_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_sana"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=12)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=11, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_kamran" model="lifeline.donor">
+            <field name="name">Kamran Ali</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0080069</field>
+        </record>
+        <record id="demo_unit_kamran_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_kamran"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=25)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=24, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_hamza" model="lifeline.donor">
+            <field name="name">Hamza Qureshi</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0058398</field>
+        </record>
+        <record id="demo_unit_hamza_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_hamza"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=8)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=7, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_zainab" model="lifeline.donor">
+            <field name="name">Zainab Hussain</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0089929</field>
+        </record>
+        <record id="demo_unit_zainab_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_zainab"/>
+            <field name="component_type_id" ref="component_platelets"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=1, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_omar" model="lifeline.donor">
+            <field name="name">Omar Farooq</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0084231</field>
+        </record>
+        <record id="demo_unit_omar_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_omar"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=14, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_nadia" model="lifeline.donor">
+            <field name="name">Nadia Rehman</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0051761</field>
+        </record>
+        <record id="demo_unit_nadia_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_nadia"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=120)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=119, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="req_issued"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=119, hours=0.0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="demo_donor_ali" model="lifeline.donor">
+            <field name="name">Ali Raza</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0026448</field>
+        </record>
+        <record id="demo_unit_ali_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_ali"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=5, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_maryam" model="lifeline.donor">
+            <field name="name">Maryam Aslam</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0077566</field>
+        </record>
+        <record id="demo_unit_maryam_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_maryam"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=18)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=17, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_noman" model="lifeline.donor">
+            <field name="name">Noman Saeed</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0090949</field>
+        </record>
+        <record id="demo_unit_noman_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_noman"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=29, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_faisal" model="lifeline.donor">
+            <field name="name">Faisal Mehmood</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0095847</field>
+        </record>
+        <record id="demo_unit_faisal_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_faisal"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=0)).strftime('%Y-%m-%d')"/>
+            <field name="state">quarantine</field>
+        </record>
+        <record id="demo_donor_tariq" model="lifeline.donor">
+            <field name="name">Tariq Mahmood</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0098630</field>
+        </record>
+        <record id="demo_unit_tariq_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_tariq"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=150)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=149, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=149, hours=0.0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="demo_donor_rabia" model="lifeline.donor">
+            <field name="name">Rabia Anwar</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0017076</field>
+        </record>
+        <record id="demo_donor_junaid" model="lifeline.donor">
+            <field name="name">Junaid Akhtar</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0069853</field>
+        </record>
+        <record id="demo_unit_junaid_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_junaid"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=29, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="discard_reason">reactive</field>
+            <field name="state">discarded</field>
+        </record>
+        <record id="demo_donor_sadia" model="lifeline.donor">
+            <field name="name">Sadia Khalid</field>
+            <field name="blood_group_id" ref="blood_group_a_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0099204</field>
+        </record>
+        <record id="demo_unit_sadia_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_sadia"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=9)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=8, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_waqas" model="lifeline.donor">
+            <field name="name">Waqas Butt</field>
+            <field name="blood_group_id" ref="blood_group_ab_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0083304</field>
+        </record>
+        <record id="demo_unit_waqas_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_waqas"/>
+            <field name="component_type_id" ref="component_plasma"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=3, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+        <record id="demo_donor_mehwish" model="lifeline.donor">
+            <field name="name">Mehwish Riaz</field>
+            <field name="blood_group_id" ref="blood_group_ab_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0300-0061429</field>
+        </record>
+        <record id="demo_unit_mehwish_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_mehwish"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=40)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=39, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="discard_reason">expired</field>
+            <field name="state">expired</field>
+        </record>
+        <record id="demo_donor_asma" model="lifeline.donor">
+            <field name="name">Asma Siddiqui</field>
+            <field name="blood_group_id" ref="blood_group_ab_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0300-0062175</field>
+        </record>
+        <record id="demo_unit_asma_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="demo_donor_asma"/>
+            <field name="component_type_id" ref="component_plasma"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=6, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="state">safe</field>
+        </record>
+
+        <!-- Last 30 days of issued requests (history for KPIs and days of supply) -->
+        <record id="hist_req_02" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-93137</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=27, hours=5.61)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=27)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=27, hours=0.62)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_02_0" model="lifeline.donor">
+            <field name="name">Adeel Chaudhry</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0037363</field>
+        </record>
+        <record id="hist_unit_02_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_02_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=36)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=35, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_02"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=27, hours=0.62)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_02_1" model="lifeline.donor">
+            <field name="name">Asad Minhas</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0088738</field>
+        </record>
+        <record id="hist_unit_02_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_02_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=33)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=32, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_02"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=27, hours=0.62)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_10" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-29826</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=27, hours=3.26)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=27)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=27, hours=0.0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_10_0" model="lifeline.donor">
+            <field name="name">Danish Warraich</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0019216</field>
+        </record>
+        <record id="hist_unit_10_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_10_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=41)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=40, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_10"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=27, hours=0.0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_10_1" model="lifeline.donor">
+            <field name="name">Ehsan Chaudhry</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0093153</field>
+        </record>
+        <record id="hist_unit_10_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_10_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=42)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=41, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_10"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=27, hours=0.0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_14" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-57731</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">urgent</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=25, hours=3.58)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=25)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=25, hours=2.08)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_14_0" model="lifeline.donor">
+            <field name="name">Farhan Bhatti</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0071078</field>
+        </record>
+        <record id="hist_unit_14_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_14_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=31)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=30, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_14"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=25, hours=2.08)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_18" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-28889</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=24, hours=2.85)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=24)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=24, hours=1.87)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_18_0" model="lifeline.donor">
+            <field name="name">Ghulam Niazi</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0072733</field>
+        </record>
+        <record id="hist_unit_18_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_18_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=55)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=54, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_18"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=24, hours=1.87)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_12" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-13027</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=23, hours=8.11)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=23)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=23, hours=0.97)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_12_0" model="lifeline.donor">
+            <field name="name">Haris Awan</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0081194</field>
+        </record>
+        <record id="hist_unit_12_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_12_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=54)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=53, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_12"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=23, hours=0.97)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_12_1" model="lifeline.donor">
+            <field name="name">Irfan Sheikh</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0094268</field>
+        </record>
+        <record id="hist_unit_12_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_12_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=42)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=41, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_12"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=23, hours=0.97)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_23" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-44224</field>
+            <field name="blood_group_id" ref="blood_group_ab_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">urgent</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=23, hours=6.91)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=23)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=23, hours=4.18)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_23_0" model="lifeline.donor">
+            <field name="name">Jawad Niazi</field>
+            <field name="blood_group_id" ref="blood_group_ab_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0039201</field>
+        </record>
+        <record id="hist_unit_23_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_23_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=31)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=30, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_23"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=23, hours=4.18)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_hira" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_hira"/>
+            <field name="patient_reference">Hira Bibi (scheduled transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=21, hours=10.33)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=21)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=21, hours=4.67)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_hira_0" model="lifeline.donor">
+            <field name="name">Kashif Rana</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0041377</field>
+        </record>
+        <record id="hist_unit_hira_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_hira_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=31)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=30, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_hira"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=21, hours=4.67)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_hira_1" model="lifeline.donor">
+            <field name="name">Luqman Qazi</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0077847</field>
+        </record>
+        <record id="hist_unit_hira_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_hira_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=31)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=30, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_hira"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=21, hours=4.67)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_19" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-13661</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=20, hours=9.85)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=20, hours=4.39)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_19_0" model="lifeline.donor">
+            <field name="name">Mansoor Abbasi</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0035381</field>
+        </record>
+        <record id="hist_unit_19_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_19_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=38)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=37, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_19"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=20, hours=4.39)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_ayaan" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_ayaan"/>
+            <field name="patient_reference">Ayaan Ali (scheduled transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=19, hours=12.2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=19)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=19, hours=5.74)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_ayaan_0" model="lifeline.donor">
+            <field name="name">Naveed Sheikh</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0020556</field>
+        </record>
+        <record id="hist_unit_ayaan_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_ayaan_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=33)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=32, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_ayaan"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=19, hours=5.74)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_11" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-35782</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=19, hours=5.46)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=19)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=19, hours=1.36)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_11_0" model="lifeline.donor">
+            <field name="name">Owais Qazi</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0072845</field>
+        </record>
+        <record id="hist_unit_11_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_11_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=37)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=36, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_11"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=19, hours=1.36)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_09" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-94296</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=18, hours=9.61)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=18)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=18, hours=2.06)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_09_0" model="lifeline.donor">
+            <field name="name">Qasim Hashmi</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0036125</field>
+        </record>
+        <record id="hist_unit_09_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_09_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=47)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=46, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_09"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=18, hours=2.06)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_03" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-93341</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=17, hours=6.46)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=17)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=17, hours=1.07)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_03_0" model="lifeline.donor">
+            <field name="name">Rizwan Baig</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0062610</field>
+        </record>
+        <record id="hist_unit_03_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_03_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=32)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=31, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_03"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=17, hours=1.07)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_17" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-30821</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=17, hours=1.75)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=17)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=17, hours=0.51)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_17_0" model="lifeline.donor">
+            <field name="name">Salman Durrani</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0029811</field>
+        </record>
+        <record id="hist_unit_17_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_17_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=47)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=46, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_17"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=17, hours=0.51)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_21" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-95964</field>
+            <field name="blood_group_id" ref="blood_group_a_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=16, hours=3.88)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=16)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=16, hours=2.79)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_21_0" model="lifeline.donor">
+            <field name="name">Talha Warraich</field>
+            <field name="blood_group_id" ref="blood_group_a_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0030435</field>
+        </record>
+        <record id="hist_unit_21_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_21_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=48)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=47, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_21"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=16, hours=2.79)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_24" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-11866</field>
+            <field name="blood_group_id" ref="blood_group_ab_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=16, hours=1.84)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=16)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=16, hours=0.79)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_24_0" model="lifeline.donor">
+            <field name="name">Umair Bhatti</field>
+            <field name="blood_group_id" ref="blood_group_ab_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0066860</field>
+        </record>
+        <record id="hist_unit_24_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_24_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=22)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=21, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_24"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=16, hours=0.79)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_eman" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_eman"/>
+            <field name="patient_reference">Eman Fatima (scheduled transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=15, hours=9.1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=15, hours=1.17)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_eman_0" model="lifeline.donor">
+            <field name="name">Waleed Jadoon</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0037889</field>
+        </record>
+        <record id="hist_unit_eman_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_eman_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=18)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=17, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_eman"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=15, hours=1.17)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_15" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-86865</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">urgent</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=15, hours=3.0300000000000002)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=15, hours=1.44)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_15_0" model="lifeline.donor">
+            <field name="name">Yasir Niazi</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0027180</field>
+        </record>
+        <record id="hist_unit_15_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_15_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=35)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=34, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_15"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=15, hours=1.44)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_04" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-70052</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=14, hours=7.74)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=14)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=14, hours=4.44)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_04_0" model="lifeline.donor">
+            <field name="name">Zubair Gillani</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0075752</field>
+        </record>
+        <record id="hist_unit_04_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_04_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=33)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=32, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_04"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=14, hours=4.44)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_04_1" model="lifeline.donor">
+            <field name="name">Aqsa Kiani</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0067688</field>
+        </record>
+        <record id="hist_unit_04_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_04_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=44)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=43, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_04"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=14, hours=4.44)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_05" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-29634</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=14, hours=10.53)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=14)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=14, hours=3.65)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_05_0" model="lifeline.donor">
+            <field name="name">Bushra Rana</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0082938</field>
+        </record>
+        <record id="hist_unit_05_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_05_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=46)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=45, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_05"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=14, hours=3.65)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_05_1" model="lifeline.donor">
+            <field name="name">Farah Rana</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0083439</field>
+        </record>
+        <record id="hist_unit_05_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_05_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=46)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=45, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_05"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=14, hours=3.65)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_rayyan" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_rayyan"/>
+            <field name="patient_reference">Rayyan Ahmed (scheduled transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=12, hours=4.43)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=12)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=12, hours=1.15)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_rayyan_0" model="lifeline.donor">
+            <field name="name">Iqra Warraich</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0076547</field>
+        </record>
+        <record id="hist_unit_rayyan_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_rayyan_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=16)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=15, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_rayyan"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=12, hours=1.15)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_rayyan_1" model="lifeline.donor">
+            <field name="name">Kiran Chaudhry</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0018305</field>
+        </record>
+        <record id="hist_unit_rayyan_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_rayyan_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=29)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=28, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_rayyan"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=12, hours=1.15)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_zoya" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_zoya"/>
+            <field name="patient_reference">Zoya Imran (scheduled transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=10, hours=8.9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=10, hours=3.68)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_zoya_0" model="lifeline.donor">
+            <field name="name">Laiba Hashmi</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0046331</field>
+        </record>
+        <record id="hist_unit_zoya_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_zoya_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=29)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=28, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_zoya"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=10, hours=3.68)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_zoya_1" model="lifeline.donor">
+            <field name="name">Mahnoor Sheikh</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0076552</field>
+        </record>
+        <record id="hist_unit_zoya_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_zoya_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=27)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=26, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_zoya"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=10, hours=3.68)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_13" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-44025</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=7, hours=5.640000000000001)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=7, hours=4.2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_13_0" model="lifeline.donor">
+            <field name="name">Nimra Rana</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0068658</field>
+        </record>
+        <record id="hist_unit_13_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_13_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=27)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=26, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_13"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=7, hours=4.2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_13_1" model="lifeline.donor">
+            <field name="name">Rabab Zaidi</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0025941</field>
+        </record>
+        <record id="hist_unit_13_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_13_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=14)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=13, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_13"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=7, hours=4.2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_16" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-97969</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=6, hours=6.859999999999999)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=6, hours=1.9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_16_0" model="lifeline.donor">
+            <field name="name">Saba Minhas</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0019584</field>
+        </record>
+        <record id="hist_unit_16_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_16_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=16)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=15, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_16"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=6, hours=1.9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_16_1" model="lifeline.donor">
+            <field name="name">Tehmina Gillani</field>
+            <field name="blood_group_id" ref="blood_group_o_neg"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0026036</field>
+        </record>
+        <record id="hist_unit_16_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_16_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=14, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_16"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=6, hours=1.9)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_20" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-94339</field>
+            <field name="blood_group_id" ref="blood_group_a_neg"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">urgent</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=6, hours=3.72)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=6, hours=0.93)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_20_0" model="lifeline.donor">
+            <field name="name">Uzma Satti</field>
+            <field name="blood_group_id" ref="blood_group_a_neg"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0043175</field>
+        </record>
+        <record id="hist_unit_20_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_20_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=19, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_20"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=6, hours=0.93)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_zayan" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_zayan"/>
+            <field name="patient_reference">Muhammad Zayan (scheduled transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=5, hours=13.219999999999999)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=5, hours=5.81)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_zayan_0" model="lifeline.donor">
+            <field name="name">Wajiha Zaidi</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0062200</field>
+        </record>
+        <record id="hist_unit_zayan_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_zayan_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=14, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_zayan"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=5, hours=5.81)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_01" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-97534</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=5, hours=2.36)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=5, hours=0.98)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_01_0" model="lifeline.donor">
+            <field name="name">Yusra Minhas</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0066560</field>
+        </record>
+        <record id="hist_unit_01_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_01_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=14, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_01"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=5, hours=0.98)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_01_1" model="lifeline.donor">
+            <field name="name">Areeba Satti</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0054448</field>
+        </record>
+        <record id="hist_unit_01_1" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_01_1"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=24)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=23, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_01"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=5, hours=0.98)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_06" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_reference">MR-22084</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=4, hours=7.25)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=4, hours=2.14)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_06_0" model="lifeline.donor">
+            <field name="name">Hamna Qazi</field>
+            <field name="blood_group_id" ref="blood_group_o_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0054299</field>
+        </record>
+        <record id="hist_unit_06_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_06_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=18)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=17, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_06"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=4, hours=2.14)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_22" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-12370</field>
+            <field name="blood_group_id" ref="blood_group_ab_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">urgent</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=3, hours=4.75)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=3, hours=2.64)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_22_0" model="lifeline.donor">
+            <field name="name">Anum Rana</field>
+            <field name="blood_group_id" ref="blood_group_ab_pos"/>
+            <field name="city">Islamabad</field>
+            <field name="phone">0301-0077821</field>
+        </record>
+        <record id="hist_unit_22_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_22_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=18)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=17, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_22"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=3, hours=2.64)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_07" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_city_general"/>
+            <field name="patient_reference">MR-18426</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">emergency</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=2, hours=4.1899999999999995)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=2, hours=3.07)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_07_0" model="lifeline.donor">
+            <field name="name">Sidra Kiani</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0023733</field>
+        </record>
+        <record id="hist_unit_07_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_07_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=8)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=7, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_07"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=2, hours=3.07)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_req_08" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">MR-33796</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">1</field>
+            <field name="urgency">routine</field>
+            <field name="request_date" eval="(DateTime.now() - timedelta(days=2, hours=5.05)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="required_date" eval="(DateTime.today() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=2, hours=1.63)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+        <record id="hist_donor_08_0" model="lifeline.donor">
+            <field name="name">Nayab Gillani</field>
+            <field name="blood_group_id" ref="blood_group_a_pos"/>
+            <field name="city">Rawalpindi</field>
+            <field name="phone">0301-0065345</field>
+        </record>
+        <record id="hist_unit_08_0" model="lifeline.blood.unit">
+            <field name="donor_id" ref="hist_donor_08_0"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="collection_date" eval="(DateTime.today() - timedelta(days=13)).strftime('%Y-%m-%d')"/>
+            <field name="screen_hiv">non_reactive</field>
+            <field name="screen_hbv">non_reactive</field>
+            <field name="screen_hcv">non_reactive</field>
+            <field name="screen_syphilis">non_reactive</field>
+            <field name="screen_malaria">non_reactive</field>
+            <field name="screening_date" eval="(DateTime.now() - timedelta(days=12, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="screened_by_id" ref="base.user_admin"/>
+            <field name="request_id" ref="hist_req_08"/>
+            <field name="issue_date" eval="(DateTime.now() - timedelta(days=2, hours=1.63)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">issued</field>
+        </record>
+
+        <!-- Open requests for the live demo -->
+        <!-- Demo: Hira is due today. Find Units picks the 2 B+ units expiring first -->
+        <record id="req_thalassemia_bpos" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_twin_cities_thal"/>
+            <field name="patient_id" ref="demo_patient_hira"/>
+            <field name="patient_reference">Hira Bibi (monthly transfusion)</field>
+            <field name="blood_group_id" ref="blood_group_b_pos"/>
+            <field name="component_type_id" ref="component_red_cells"/>
+            <field name="quantity">2</field>
+            <field name="urgency">urgent</field>
+        </record>
+        <!-- Demo: no compatible platelets, leads to the B- donor recall -->
+        <record id="req_emergency_bneg" model="lifeline.blood.request">
+            <field name="hospital_id" ref="hospital_margalla_children"/>
+            <field name="patient_reference">ER-2291</field>
+            <field name="blood_group_id" ref="blood_group_b_neg"/>
+            <field name="component_type_id" ref="component_platelets"/>
+            <field name="quantity">1</field>
+            <field name="urgency">emergency</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view -->
+    <record id="lifeline_patient_view_list" model="ir.ui.view">
+        <field name="name">lifeline.patient.list</field>
+        <field name="model">lifeline.patient</field>
+        <field name="arch" type="xml">
+            <list string="Thalassemia Patients"
+                  decoration-danger="care_status == 'overdue' or has_stock_risk"
+                  decoration-warning="care_status in ('due_soon', 'awaiting_stock')">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="blood_group_id"/>
+                <field name="hospital_id" optional="show"/>
+                <field name="units_per_transfusion" optional="hide"/>
+                <field name="transfusion_interval_days" optional="hide"/>
+                <field name="last_transfusion_date" optional="show"/>
+                <field name="next_transfusion_date"/>
+                <field name="days_until_transfusion"/>
+                <field name="has_stock_risk" widget="boolean" optional="show"/>
+                <field name="care_status" widget="badge"
+                       decoration-success="care_status in ('reserved', 'on_track')"
+                       decoration-warning="care_status in ('due_soon', 'awaiting_stock')"
+                       decoration-danger="care_status == 'overdue'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="lifeline_patient_view_form" model="ir.ui.view">
+        <field name="name">lifeline.patient.form</field>
+        <field name="model">lifeline.patient</field>
+        <field name="arch" type="xml">
+            <form string="Thalassemia Patient">
+                <header>
+                    <button name="action_reserve_blood" type="object" string="Reserve Blood Now"
+                            class="oe_highlight"
+                            invisible="not id or care_status in ('reserved', 'awaiting_stock') or not next_transfusion_date"/>
+                    <field name="care_status" widget="badge"
+                           decoration-success="care_status in ('reserved', 'on_track')"
+                           decoration-warning="care_status in ('due_soon', 'awaiting_stock')"
+                           decoration-danger="care_status == 'overdue'"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not has_stock_risk">
+                    <strong>Stock risk:</strong> there are not enough compatible units in stock for this
+                    child's next transfusion. Recall donors from the Dashboard.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object" class="oe_stat_button" icon="fa-tint">
+                            <field name="transfusion_count" widget="statinfo" string="Transfusions"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="code"/></span>
+                        <h1>
+                            <field name="name" placeholder="Patient full name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Patient">
+                            <field name="date_of_birth"/>
+                            <field name="age" invisible="not date_of_birth"/>
+                            <field name="blood_group_id" options="{'no_create': True}"/>
+                            <field name="guardian_name"/>
+                            <field name="guardian_phone" widget="phone"/>
+                            <field name="hospital_id"
+                                   context="{'default_is_hospital': True, 'default_is_company': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Transfusion Plan">
+                            <field name="component_type_id" options="{'no_create': True}"/>
+                            <field name="units_per_transfusion"/>
+                            <field name="transfusion_interval_days"/>
+                            <field name="reserve_days_before"/>
+                            <field name="last_transfusion_date"/>
+                            <field name="next_transfusion_date"/>
+                            <field name="days_until_transfusion" invisible="not next_transfusion_date"/>
+                            <field name="open_request_id" invisible="not open_request_id"/>
+                            <field name="has_stock_risk" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Transfusion History" name="history">
+                            <field name="request_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="required_date"/>
+                                    <field name="quantity"/>
+                                    <field name="allocated_count"/>
+                                    <field name="issue_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'draft'"
+                                           decoration-warning="state == 'allocated'"
+                                           decoration-success="state == 'issued'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Clinical Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="lifeline_patient_view_search" model="ir.ui.view">
+        <field name="name">lifeline.patient.search</field>
+        <field name="model">lifeline.patient</field>
+        <field name="arch" type="xml">
+            <search string="Thalassemia Patients">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="guardian_name"/>
+                <field name="blood_group_id"/>
+                <field name="hospital_id"/>
+                <filter string="Due This Week" name="due_this_week" domain="[('is_due_this_week', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Blood Group" name="group_by_blood_group" context="{'group_by': 'blood_group_id'}"/>
+                    <filter string="Treatment Centre" name="group_by_hospital" context="{'group_by': 'hospital_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="lifeline_patient_action" model="ir.actions.act_window">
+        <field name="name">Thalassemia Patients</field>
+        <field name="res_model">lifeline.patient</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a thalassemia patient</p>
+            <p>LifeLine tracks each child's transfusion schedule and reserves
+               compatible blood automatically before every transfusion.</p>
+        </field>
+    </record>
+</odoo>

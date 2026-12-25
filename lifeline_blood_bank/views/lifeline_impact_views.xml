@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lifeline_impact_view_form" model="ir.ui.view">
+        <field name="name">lifeline.impact.form</field>
+        <field name="model">lifeline.impact</field>
+        <field name="arch" type="xml">
+            <form string="LifeLine Impact" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" icon="fa-refresh"/>
+                    <button name="action_run_scheduler" type="object" string="Run Transfusion Scheduler"
+                            class="oe_highlight" icon="fa-calendar-check-o"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>LifeLine Impact</h1>
+                        <span class="text-muted">Live figures from real transactions. Activity measures cover the last 30 days.</span>
+                    </div>
+
+                    <!-- Patient safety -->
+                    <h4 class="mt-4 mb-2 text-danger"><i class="fa fa-shield me-2" title="Safety"/>Patient Safety</h4>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card h-100 p-3 border-danger">
+                                <div class="text-muted small">Infected Units Intercepted</div>
+                                <field name="reactive_intercepted" class="fs-1 fw-bold text-danger"/>
+                                <div class="small text-muted">Reactive units blocked by the screening gate before reaching a patient</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Units Screened</div>
+                                <field name="units_screened" class="fs-1 fw-bold"/>
+                                <div class="small text-muted">Every issued unit passed HIV, HBV, HCV, syphilis and malaria tests</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Open Requests (Emergencies)</div>
+                                <div class="fs-1 fw-bold">
+                                    <field name="open_request_count"/>
+                                    <span class="fs-4 text-danger"> (<field name="emergency_open_count"/>)</span>
+                                </div>
+                                <button name="action_open_requests" type="object" class="btn btn-link p-0 text-start">View requests</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wastage & efficiency -->
+                    <h4 class="mt-2 mb-2 text-primary"><i class="fa fa-recycle me-2" title="Efficiency"/>Wastage &amp; Efficiency</h4>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Wastage Rate</div>
+                                <field name="wastage_rate" widget="percentage" class="fs-1 fw-bold"/>
+                                <div class="small text-muted"><field name="wasted_units"/> of <field name="collected_units"/> units collected</div>
+                                <button name="action_open_wastage" type="object" class="btn btn-link p-0 text-start">Wastage analysis</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3 border-success">
+                                <div class="text-muted small">Near-Expiry Units Rescued</div>
+                                <field name="near_expiry_rescued" class="fs-1 fw-bold text-success"/>
+                                <div class="small text-muted">Issued in the last 20% of shelf life thanks to first-expiry-first-out</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Request Fill Rate</div>
+                                <field name="fill_rate" widget="percentage" class="fs-1 fw-bold"/>
+                                <div class="small text-muted"><field name="units_issued"/> units issued in 30 days</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Avg. Request-to-Issue Time</div>
+                                <field name="avg_turnaround_hours" widget="float_time" class="fs-1 fw-bold"/>
+                                <div class="small text-muted">hours : minutes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thalassemia care -->
+                    <h4 class="mt-2 mb-2 text-success"><i class="fa fa-child me-2" title="Thalassemia"/>Thalassemia Care</h4>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Registered Patients</div>
+                                <field name="patient_count" class="fs-1 fw-bold"/>
+                                <button name="action_open_patients" type="object" class="btn btn-link p-0 text-start">View patients</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Transfusions Due This Week</div>
+                                <field name="due_this_week_count" class="fs-1 fw-bold"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3 border-success">
+                                <div class="text-muted small">Due Transfusions with Blood Reserved</div>
+                                <field name="due_reserved_rate" widget="percentage" class="fs-1 fw-bold text-success"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3 border-warning">
+                                <div class="text-muted small">Patients at Stock Risk</div>
+                                <field name="at_risk_patient_count" class="fs-1 fw-bold text-warning"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supply outlook -->
+                    <h4 class="mt-2 mb-2"><i class="fa fa-line-chart me-2" title="Supply"/>Supply Outlook</h4>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Safe Units in Stock</div>
+                                <field name="total_safe_units" class="fs-1 fw-bold"/>
+                                <button name="action_open_dashboard" type="object" class="btn btn-link p-0 text-start">Open dashboard</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3 border-danger">
+                                <div class="text-muted small">Critical / Low Blood Groups</div>
+                                <div class="fs-1 fw-bold">
+                                    <span class="text-danger"><field name="critical_group_count"/></span> /
+                                    <span class="text-warning"><field name="low_group_count"/></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Shortest Supply</div>
+                                <field name="shortest_supply" class="fs-4 fw-bold"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 p-3">
+                                <div class="text-muted small">Eligible Donors / Recall Calls Pending</div>
+                                <div class="fs-1 fw-bold">
+                                    <field name="eligible_donor_count"/> / <field name="recall_pending_count"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="lifeline_impact_action" model="ir.actions.act_window">
+        <field name="name">Impact</field>
+        <field name="res_model">lifeline.impact</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="lifeline_impact_main"/>
+        <field name="view_id" ref="lifeline_impact_view_form"/>
+    </record>
+</odoo>

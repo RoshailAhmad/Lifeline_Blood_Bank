@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view (Odoo 19 uses <list>, not <tree>) -->
+    <record id="lifeline_blood_group_view_list" model="ir.ui.view">
+        <field name="name">lifeline.blood.group.list</field>
+        <field name="model">lifeline.blood.group</field>
+        <field name="arch" type="xml">
+            <list string="Blood Groups">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="abo_type"/>
+                <field name="rh_factor"/>
+                <field name="compatible_donor_group_ids" widget="many2many_tags"/>
+                <field name="min_stock"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="lifeline_blood_group_view_form" model="ir.ui.view">
+        <field name="name">lifeline.blood.group.form</field>
+        <field name="model">lifeline.blood.group</field>
+        <field name="arch" type="xml">
+            <form string="Blood Group">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. A+"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Classification">
+                            <field name="abo_type"/>
+                            <field name="rh_factor"/>
+                        </group>
+                        <group string="Stock Policy">
+                            <field name="min_stock"/>
+                            <field name="safe_count"/>
+                            <field name="stock_status" widget="badge"
+                                   decoration-danger="stock_status == 'critical'"
+                                   decoration-warning="stock_status == 'low'"
+                                   decoration-success="stock_status == 'ok'"/>
+                            <field name="eligible_donor_count"/>
+                            <field name="daily_usage"/>
+                            <field name="supply_label"/>
+                        </group>
+                    </group>
+                    <group string="Red Cell Compatibility">
+                        <field name="compatible_donor_group_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="lifeline_blood_group_view_search" model="ir.ui.view">
+        <field name="name">lifeline.blood.group.search</field>
+        <field name="model">lifeline.blood.group</field>
+        <field name="arch" type="xml">
+            <search string="Blood Groups">
+                <field name="name"/>
+                <filter string="Rh Negative" name="rh_negative"
+                        domain="[('rh_factor', '=', 'negative')]"/>
+                <filter string="Rh Positive" name="rh_positive"
+                        domain="[('rh_factor', '=', 'positive')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============ DASHBOARD: one card per blood group ============ -->
+    <record id="lifeline_blood_group_view_kanban_dashboard" model="ir.ui.view">
+        <field name="name">lifeline.blood.group.kanban.dashboard</field>
+        <field name="model">lifeline.blood.group</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0" action="action_view_safe_units" type="object">
+                <field name="stock_status"/>
+                <field name="safe_count"/>
+                <field name="min_stock"/>
+                <field name="expiring_soon_count"/>
+                <field name="eligible_donor_count"/>
+                <field name="daily_usage"/>
+                <field name="days_of_supply"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="border-start border-5 ps-3 border-{{ record.stock_status.raw_value === 'critical' ? 'danger' : (record.stock_status.raw_value === 'low' ? 'warning' : 'success') }}">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <field name="name" class="fw-bold fs-2"/>
+                                <field name="stock_status" widget="badge"
+                                       decoration-danger="stock_status == 'critical'"
+                                       decoration-warning="stock_status == 'low'"
+                                       decoration-success="stock_status == 'ok'"/>
+                            </div>
+                            <div class="mt-1">
+                                <span t-attf-class="fs-3 fw-bold text-{{ record.stock_status.raw_value === 'critical' ? 'danger' : (record.stock_status.raw_value === 'low' ? 'warning' : 'success') }}">
+                                    <field name="safe_count"/>
+                                </span>
+                                <span class="text-muted"> safe units (min <field name="min_stock"/>)</span>
+                            </div>
+                            <div t-attf-class="fw-bold {{ record.safe_count.raw_value === 0 ? 'text-danger' : (record.daily_usage.raw_value and record.days_of_supply.raw_value &lt; 3 ? 'text-danger' : (record.daily_usage.raw_value and record.days_of_supply.raw_value &lt; 7 ? 'text-warning' : 'text-success')) }}">
+                                <i class="fa fa-hourglass-half me-1" title="Days of supply"/><field name="supply_label"/>
+                            </div>
+                            <div class="small text-muted">
+                                <field name="component_breakdown"/>
+                            </div>
+                            <div class="small mt-1">
+                                <i class="fa fa-flask me-1" title="In screening"/>In screening: <field name="quarantine_count"/>
+                                <span class="ms-2"><i class="fa fa-lock me-1" title="Reserved"/>Reserved: <field name="reserved_count"/></span>
+                            </div>
+                            <div class="small fw-bold text-danger mt-1" t-if="record.expiring_soon_count.raw_value">
+                                <i class="fa fa-clock-o me-1" title="Expiring soon"/><field name="expiring_soon_count"/> expiring within 3 days
+                            </div>
+                        </div>
+                        <footer class="mt-2">
+                            <button name="action_view_safe_units" type="object" class="btn btn-sm btn-secondary">
+                                View Units
+                            </button>
+                            <button name="action_recall_donors" type="object" class="btn btn-sm btn-danger ms-auto"
+                                    invisible="stock_status == 'ok' or not eligible_donor_count">
+                                <i class="fa fa-phone me-1" title="Recall"/>Recall Donors (<field name="eligible_donor_count"/>)
+                            </button>
+                            <span class="small text-muted ms-auto align-self-center"
+                                  invisible="stock_status == 'ok' or eligible_donor_count">
+                                No eligible donors right now
+                            </span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="lifeline_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Blood Stock Dashboard</field>
+        <field name="res_model">lifeline.blood.group</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="lifeline_blood_group_view_kanban_dashboard"/>
+    </record>
+
+    <!-- Window action -->
+    <record id="lifeline_blood_group_action" model="ir.actions.act_window">
+        <field name="name">Blood Groups</field>
+        <field name="res_model">lifeline.blood.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

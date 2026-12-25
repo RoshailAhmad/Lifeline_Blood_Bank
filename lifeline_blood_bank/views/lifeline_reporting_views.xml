@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Request Analysis ================= -->
+    <record id="lifeline_blood_request_view_graph" model="ir.ui.view">
+        <field name="name">lifeline.blood.request.graph</field>
+        <field name="model">lifeline.blood.request</field>
+        <field name="arch" type="xml">
+            <graph string="Request Analysis" type="bar" sample="1">
+                <field name="blood_group_id"/>
+                <field name="quantity" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="lifeline_blood_request_view_pivot" model="ir.ui.view">
+        <field name="name">lifeline.blood.request.pivot</field>
+        <field name="model">lifeline.blood.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Request Analysis" sample="1">
+                <field name="hospital_id" type="row"/>
+                <field name="blood_group_id" type="col"/>
+                <field name="quantity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="lifeline_request_analysis_action" model="ir.actions.act_window">
+        <field name="name">Request Analysis</field>
+        <field name="res_model">lifeline.blood.request</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('lifeline_blood_request_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('lifeline_blood_request_view_pivot')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No requests yet</p>
+            <p>See which hospitals and blood groups drive demand.</p>
+        </field>
+    </record>
+
+    <!-- ================= Stock Analysis ================= -->
+    <record id="lifeline_blood_unit_view_pivot" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.pivot</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <pivot string="Stock Analysis" sample="1">
+                <field name="blood_group_id" type="row"/>
+                <field name="component_type_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="lifeline_blood_unit_view_graph" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.graph</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <graph string="Stock Analysis" type="bar" stacked="1" sample="1">
+                <field name="blood_group_id"/>
+                <field name="component_type_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="lifeline_stock_analysis_action" model="ir.actions.act_window">
+        <field name="name">Stock Analysis</field>
+        <field name="res_model">lifeline.blood.unit</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="context">{'search_default_in_stock': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('lifeline_blood_unit_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('lifeline_blood_unit_view_graph')})]"/>
+    </record>
+
+    <!-- ================= Wastage Analysis ================= -->
+    <record id="lifeline_wastage_view_graph" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.wastage.graph</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <graph string="Wastage by Reason" type="pie" sample="1">
+                <field name="discard_reason"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="lifeline_wastage_view_pivot" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.wastage.pivot</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <pivot string="Wastage Analysis" sample="1">
+                <field name="discard_reason" type="row"/>
+                <field name="component_type_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="lifeline_wastage_analysis_action" model="ir.actions.act_window">
+        <field name="name">Wastage Analysis</field>
+        <field name="res_model">lifeline.blood.unit</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="domain">[('state', 'in', ('expired', 'discarded'))]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('lifeline_wastage_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('lifeline_wastage_view_pivot')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No wasted units</p>
+            <p>Expired and discarded units appear here, grouped by reason.</p>
+        </field>
+    </record>
+</odoo>

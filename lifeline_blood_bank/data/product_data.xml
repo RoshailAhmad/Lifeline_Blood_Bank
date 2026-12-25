@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Service product used on hospital invoices.
+             The price on each invoice line comes from the component's
+             processing fee (Configuration > Component Types). -->
+        <record id="product_blood_processing_fee" model="product.product">
+            <field name="name">Blood Processing Fee</field>
+            <field name="type">service</field>
+            <field name="list_price">1500</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        </record>
+    </data>
+</odoo>

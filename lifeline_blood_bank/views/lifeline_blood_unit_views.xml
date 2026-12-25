@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view -->
+    <record id="lifeline_blood_unit_view_list" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.list</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <list string="Blood Units"
+                  decoration-muted="state in ('issued', 'expired', 'discarded')"
+                  decoration-danger="is_expiring_soon">
+                <field name="name"/>
+                <field name="blood_group_id"/>
+                <field name="component_type_id"/>
+                <field name="donor_id" optional="show"/>
+                <field name="hospital_id" optional="show"/>
+                <field name="collection_date" optional="show"/>
+                <field name="expiry_date"/>
+                <field name="days_to_expiry" optional="show"/>
+                <field name="is_expiring_soon" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'quarantine'"
+                       decoration-success="state == 'safe'"
+                       decoration-info="state in ('reserved', 'issued')"
+                       decoration-danger="state in ('expired', 'discarded')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="lifeline_blood_unit_view_form" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.form</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <form string="Blood Unit">
+                <header>
+                    <button name="action_mark_safe" type="object" string="Mark Safe"
+                            class="oe_highlight" invisible="state != 'quarantine' or not id"/>
+                    <button name="action_issue" type="object" string="Issue Unit"
+                            invisible="state not in ('quarantine', 'safe') or not id"/>
+                    <button name="action_discard" type="object" string="Discard"
+                            invisible="state in ('issued', 'discarded') or not id"
+                            confirm="Are you sure you want to discard this blood unit?"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="quarantine,safe,reserved,issued"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Expiring Soon" bg_color="text-bg-danger"
+                            invisible="not is_expiring_soon"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Donation">
+                            <field name="donor_id" readonly="state != 'quarantine'"
+                                   options="{'no_create': True}"/>
+                            <field name="blood_group_id"/>
+                            <field name="component_type_id" readonly="state != 'quarantine'"
+                                   options="{'no_create': True}"/>
+                            <field name="collection_date" readonly="state != 'quarantine'"/>
+                        </group>
+                        <group string="Shelf Life">
+                            <field name="expiry_date"/>
+                            <field name="days_to_expiry"/>
+                            <field name="is_expiring_soon" invisible="1"/>
+                            <field name="issue_date" invisible="not issue_date"/>
+                            <field name="request_id" invisible="not request_id"/>
+                            <field name="hospital_id" invisible="not hospital_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Infection Screening" name="screening">
+                            <group>
+                                <group string="Test Results">
+                                    <field name="screen_hiv" readonly="state != 'quarantine'"/>
+                                    <field name="screen_hbv" readonly="state != 'quarantine'"/>
+                                    <field name="screen_hcv" readonly="state != 'quarantine'"/>
+                                    <field name="screen_syphilis" readonly="state != 'quarantine'"/>
+                                    <field name="screen_malaria" readonly="state != 'quarantine'"/>
+                                </group>
+                                <group string="Screening Record">
+                                    <field name="screening_date"/>
+                                    <field name="screened_by_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Discard" name="discard" invisible="state in ('issued',)">
+                            <group>
+                                <field name="discard_reason"
+                                       readonly="state in ('issued', 'discarded')"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="lifeline_blood_unit_view_search" model="ir.ui.view">
+        <field name="name">lifeline.blood.unit.search</field>
+        <field name="model">lifeline.blood.unit</field>
+        <field name="arch" type="xml">
+            <search string="Blood Units">
+                <field name="name"/>
+                <field name="donor_id"/>
+                <field name="blood_group_id"/>
+                <field name="component_type_id"/>
+                <field name="request_id"/>
+                <field name="hospital_id"/>
+                <filter string="Quarantine" name="quarantine" domain="[('state', '=', 'quarantine')]"/>
+                <filter string="Safe" name="safe" domain="[('state', '=', 'safe')]"/>
+                <filter string="Reserved" name="reserved" domain="[('state', '=', 'reserved')]"/>
+                <filter string="In Stock" name="in_stock"
+                        domain="[('state', 'in', ('quarantine', 'safe', 'reserved'))]"/>
+                <separator/>
+                <filter string="Expiring in 3 Days" name="expiring_soon"
+                        domain="[('is_expiring_soon', '=', True)]"/>
+                <filter string="Expired" name="expired" domain="[('state', '=', 'expired')]"/>
+                <filter string="Discarded" name="discarded" domain="[('state', '=', 'discarded')]"/>
+                <group>
+                    <filter string="Blood Group" name="group_by_blood_group"
+                            context="{'group_by': 'blood_group_id'}"/>
+                    <filter string="Component" name="group_by_component"
+                            context="{'group_by': 'component_type_id'}"/>
+                    <filter string="Status" name="group_by_state"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window action (opens on in-stock units by default) -->
+    <record id="lifeline_blood_unit_action" model="ir.actions.act_window">
+        <field name="name">Blood Units</field>
+        <field name="res_model">lifeline.blood.unit</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_in_stock': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No blood units in stock
+            </p>
+            <p>
+                Units are created when you record a donation from a donor.
+                Each unit starts in Quarantine until screening is cleared.
+            </p>
+        </field>
+    </record>
+</odoo>
