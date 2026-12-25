@@ -198,7 +198,7 @@ A blood group is marked:
 
 1. **Clone the repository** into a folder on your Odoo server:
    ```bash
-   git clone https://github.com/RoshailAhmad/lifeline-blood-bank.git
+   git clone https://github.com/RoshailAhmad/Lifeline_Blood_Bank.git
    ```
 
 2. **Add the folder to your addons path** in your Odoo configuration file (`odoo.conf`):
